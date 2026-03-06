@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-brand-orange: #F27D26;
+  --color-brand-dark: #0A0A0A;
+  --color-brand-surface: #141414;
+  --color-brand-border: #262626;
+}
+
+@layer utilities {
+  .bg-grid-pattern {
+    background-image: radial-gradient(circle at 1px 1px, #262626 1px, transparent 0);
+    background-size: 40px 40px;
+  }
+  
+  .bg-mesh-gradient {
+    background: radial-gradient(at 0% 0%, hsla(24, 89%, 55%, 0.15) 0, transparent 50%),
+                radial-gradient(at 50% 0%, hsla(24, 89%, 55%, 0.1) 0, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(24, 89%, 55%, 0.15) 0, transparent 50%);
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-brand-dark text-white font-sans;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+.glass-card {
+  @apply bg-brand-surface border border-brand-border rounded-2xl p-6;
+}
+
+.btn-primary {
+  @apply bg-brand-orange hover:bg-orange-600 text-white font-semibold py-2 px-4 rounded-xl transition-all active:scale-95;
+}
+
+.btn-secondary {
+  @apply bg-brand-border hover:bg-neutral-800 text-white font-semibold py-2 px-4 rounded-xl transition-all active:scale-95;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-brand-dark;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-border rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-neutral-700;
+}
